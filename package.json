@@ -1,0 +1,84 @@
+{
+  "name": "wa-claude",
+  "version": "0.1.1",
+  "description": "Local-first, permission-controlled Claude agent for your WhatsApp groups",
+  "license": "MIT",
+  "keywords": [
+    "whatsapp",
+    "claude",
+    "mcp",
+    "cli",
+    "anthropic",
+    "agent"
+  ],
+  "type": "module",
+  "bin": {
+    "wa": "dist/cli/main.js",
+    "wa-claude": "dist/cli/main.js"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "files": [
+    "dist",
+    "drizzle",
+    ".env.example",
+    "SECURITY.md",
+    "ARCHITECTURE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && chmod +x dist/cli/main.js",
+    "dev": "tsx src/cli/main.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-code": "^2.1.337",
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "baileys": "^7.1.1",
+    "better-sqlite3": "^12.11.1",
+    "commander": "^15.1.0",
+    "drizzle-orm": "^0.45.4",
+    "ink": "^8.0.0",
+    "pino": "^10.4.0",
+    "pm2": "^7.1.4",
+    "qrcode-terminal": "^0.12.0",
+    "react": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.20.7",
+    "@types/qrcode-terminal": "^0.12.2",
+    "@types/react": "^19.3.3",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.16.0",
+    "ink-testing-library": "^4.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/architprasar/wa-claude.git"
+  },
+  "homepage": "https://github.com/architprasar/wa-claude#readme",
+  "bugs": {
+    "url": "https://github.com/architprasar/wa-claude/issues"
+  }
+}

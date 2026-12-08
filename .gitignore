@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+bugs/
+.wa-claude/
+*.db
+*.db-*
+coverage/
+*.tgz
+docs/
